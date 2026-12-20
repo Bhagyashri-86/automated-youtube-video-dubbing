@@ -8,6 +8,35 @@ This project automates the video dubbing process using speech recognition, AI-ba
 
 It supports both short and long videos through chunk-based audio processing.
 
+## System Architecture
+
+The application follows a sequential video dubbing pipeline.
+
+```mermaid
+flowchart TD
+    A["YouTube Video URL"] --> B["yt-dlp: Download Video"]
+    B --> C["FFmpeg: Extract Audio"]
+    C --> D["Split Audio into 10-Minute Chunks"]
+    D --> E["OpenAI Whisper: Transcription and English Translation"]
+    E --> F["Timestamped Transcript Segments"]
+    F --> G["Edge TTS: Generate English Speech"]
+    G --> H["Align Audio Using Timestamps"]
+    H --> I["FFmpeg: Merge Audio with Original Video"]
+    I --> J["Final Dubbed MP4 Video"]
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#111827
+    style J fill:#dcfce7,stroke:#16a34a,color:#111827
+```
+
+### Workflow Explanation
+
+1. **Video Download:** yt-dlp downloads the video from YouTube.
+2. **Audio Processing:** FFmpeg extracts audio and divides long audio into smaller chunks.
+3. **Transcription:** Whisper converts speech into English text while preserving timestamps.
+4. **Speech Generation:** Edge TTS generates English voice audio for each transcript segment.
+5. **Audio Alignment:** Generated speech is adjusted to fit the original segment timings.
+6. **Video Processing:** FFmpeg combines the generated audio with the original video and exports the final MP4.
+
 ## Features
 
 - Download videos from YouTube using yt-dlp.
@@ -107,10 +136,10 @@ The project uses the Microsoft Edge TTS voice:
 
 The system was tested on two YouTube videos:
 
-| Test | Video duration | Processing time |
-|---|---:|---:|
-| Test 1 | 34 minutes 50 seconds | 22.31 minutes |
-| Test 2 | 2 hours 22 minutes 8 seconds | 162.87 minutes |
+| Test   |               Video duration | Processing time |
+| ------ | ---------------------------: | --------------: |
+| Test 1 |        34 minutes 50 seconds |   22.31 minutes |
+| Test 2 | 2 hours 22 minutes 8 seconds |  162.87 minutes |
 
 Processing times were measured on a CPU-based system and may vary depending on hardware and internet speed.
 
