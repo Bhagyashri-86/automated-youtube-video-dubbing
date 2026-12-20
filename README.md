@@ -160,6 +160,12 @@ Processing times were measured on a CPU-based system and may vary depending on h
 - Implement automatic retry and resume support.
 - Improve processing speed for long videos.
 
+## Project Demo
+
+Watch the screen recording to understand the project architecture, implementation, and working.
+
+[Watch Project Demonstration](https://drive.google.com/drive/u/0/folders/1BJRjN8gwMCt4KbR6Zk0ACAL8iXvw1ecF)
+
 ## Author
 
 **Bhagyashri Nimbalkar**
